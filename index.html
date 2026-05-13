@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartinhas do Conselho</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cartinhas do Conselho</h1>
+            <p>Cartas do grupo O Conselho</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls-panel">
+                <h2 class="section-title">Dados do Jogador</h2>
+
+                <div class="form-group">
+                    <label>Nome do Jogador</label>
+                    <input type="text" id="playerName" placeholder="Nome do Jogador" value="JOGADOR">
+                </div>
+
+                <div class="form-group">
+                    <label>Modelo da Carta</label>
+                    <div class="card-models">
+                        <div class="card-model gold active" data-model="gold">Ouro</div>
+                        <div class="card-model silver" data-model="silver">Prata</div>
+                        <div class="card-model bronze" data-model="bronze">Bronze</div>
+                        <div class="card-model premier" data-model="premier">PL</div>
+                        <div class="card-model laliga" data-model="laliga">LaLiga</div>
+                        <div class="card-model bundesliga" data-model="bundesliga">Bundes</div>
+                        <div class="card-model seriea" data-model="seriea">Serie A</div>
+                        <div class="card-model ligue1" data-model="ligue1">Ligue 1</div>
+                        <div class="card-model champions" data-model="champions">UCL</div>
+                        <div class="card-model toty" data-model="toty">TOTY</div>
+                        <div class="card-model tots" data-model="tots">TOTS</div>
+                        <div class="card-model fantasy" data-model="fantasy">Fantasy</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Posição</label>
+                    <select id="playerPosition">
+                        <option value="ST">ST - Atacante</option>
+                        <option value="CF">CF - Centroavante</option>
+                        <option value="LW">LW - Ponta Esquerda</option>
+                        <option value="RW">RW - Ponta Direita</option>
+                        <option value="CAM">CAM - Meio Atacante</option>
+                        <option value="CM">CM - Meio Campo</option>
+                        <option value="CDM">CDM - Volante</option>
+                        <option value="CB">CB - Zagueiro</option>
+                        <option value="LB">LB - Lateral Esq</option>
+                        <option value="RB">RB - Lateral Dir</option>
+                        <option value="GK">GK - Goleiro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div class="ovr-display">
+                        <div class="ovr-number" id="ovrDisplay">82</div>
+                        <div class="ovr-label">Overall Rating</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Atributos</h2>
+
+                <div class="slider-group">
+                    <label>PAC</label>
+                    <input type="range" id="pac" min="0" max="99" value="85">
+                    <span class="slider-value" id="pacValue">85</span>
+                </div>
+                <div class="slider-group">
+                    <label>SHO</label>
+                    <input type="range" id="sho" min="0" max="99" value="80">
+                    <span class="slider-value" id="shoValue">80</span>
+                </div>
+                <div class="slider-group">
+                    <label>PAS</label>
+                    <input type="range" id="pas" min="0" max="99" value="78">
+                    <span class="slider-value" id="pasValue">78</span>
+                </div>
+                <div class="slider-group">
+                    <label>DRI</label>
+                    <input type="range" id="dri" min="0" max="99" value="82">
+                    <span class="slider-value" id="driValue">82</span>
+                </div>
+                <div class="slider-group">
+                    <label>DEF</label>
+                    <input type="range" id="def" min="0" max="99" value="45">
+                    <span class="slider-value" id="defValue">45</span>
+                </div>
+                <div class="slider-group">
+                    <label>PHY</label>
+                    <input type="range" id="phy" min="0" max="99" value="75">
+                    <span class="slider-value" id="phyValue">75</span>
+                </div>
+
+                <h2 class="section-title">Foto</h2>
+
+                <div class="photo-upload">
+                    <div class="photo-preview" id="photoPreview">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <label for="photoInput" class="upload-btn">Escolher Foto</label>
+                    <input type="file" id="photoInput" accept="image/*">
+                </div>
+
+                <button class="download-btn" id="downloadBtn">Baixar Cartinha</button>
+            </div>
+
+            <div class="card-preview">
+                <div class="fifa-card gold" id="fifaCard">
+                    <div class="card-header">
+                        <div class="player-name" id="cardName">JOGADOR</div>
+                        <div class="player-position" id="cardPosition">ST</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="player-photo" id="cardPhoto">
+                            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        </div>
+                        <div class="ovr-circle">
+                            <span id="cardOvr">82</span>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">PAC</div>
+                                <div class="stat-value" id="cardPac">85</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">SHO</div>
+                                <div class="stat-value" id="cardSho">80</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">PAS</div>
+                                <div class="stat-value" id="cardPas">78</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">DRI</div>
+                                <div class="stat-value" id="cardDri">82</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">DEF</div>
+                                <div class="stat-value" id="cardDef">45</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">PHY</div>
+                                <div class="stat-value" id="cardPhy">75</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="league-badge">O Conselho</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
